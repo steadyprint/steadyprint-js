@@ -65,12 +65,22 @@ export class Steadyprint {
       });
       const accessibility = readAccessibility(answer.headers);
       if (answer.ok) return { pdf: new Uint8Array(await answer.arrayBuffer()), accessibility };
-      const message = await answer.text();
+      const message = readMessage(await answer.text());
       const wait = Number(answer.headers.get('Retry-After') ?? 1);
       const again = (answer.status === 429 || answer.status === 503) && attempt < this.#retries && wait <= LONGEST_WAIT;
       if (!again) throw new SteadyprintError(answer.status, message, accessibility);
       await new Promise((resolve) => setTimeout(resolve, wait * 1000));
     }
+  }
+}
+
+/** The sentence in a refusal: the service answers with it as it is, the gateway before it as `{"message": ...}`. */
+function readMessage(body) {
+  try {
+    const message = JSON.parse(body)?.message;
+    return typeof message === 'string' ? message : body;
+  } catch {
+    return body;
   }
 }
 

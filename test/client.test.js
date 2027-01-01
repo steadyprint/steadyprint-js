@@ -66,6 +66,15 @@ test('a refusal is an error with the status and the findings', async () => {
   assert.equal(requests[0].url, '/v1/render?variant=ua-1&strict=true');
 });
 
+test('a refusal of the gateway is its sentence, without the JSON around it', async () => {
+  const sentence = 'Access denied due to invalid subscription key.';
+  await against([[401, {}, JSON.stringify({ statusCode: 401, message: sentence })]], (client) =>
+    assert.rejects(client.render(''), { status: 401, message: `401: ${sentence}` }));
+  for (const body of ['', 'null', '[1]', '{"message": 1}', '{']) {
+    await against([[400, {}, body]], (client) => assert.rejects(client.render(''), { message: `400: ${body}` }));
+  }
+});
+
 test('sends again when the service is full, and gives up after the retries', async () => {
   const full = [503, { 'Retry-After': '0' }, 'full'];
   assert.equal((await against([full, full, PDF], (client) => client.render(''))).length, 3);
