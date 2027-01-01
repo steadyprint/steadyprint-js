@@ -1,0 +1,24 @@
+# Sends a version to npm when its tag is pushed: `npm version patch && git push --follow-tags`.
+# It is staged there, and goes public when a maintainer approves it on npmjs.com. npm knows this
+# workflow as the trusted publisher of the package, by the name of this file, so no token is stored.
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The tag is the version of package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: npm test
+      - run: npm install --global npm@^11.15.0
+      - run: npm stage publish
