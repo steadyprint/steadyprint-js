@@ -1,0 +1,17 @@
+{
+  "name": "steadyprint",
+  "version": "0.1.0",
+  "description": "Client for Steadyprint, the HTML to PDF API: PDF/A, PDF/UA, Factur-X, ZUGFeRD and XRechnung",
+  "keywords": ["html-to-pdf", "pdf", "pdf-a", "pdf-ua", "accessibility", "factur-x", "zugferd", "xrechnung", "e-invoice"],
+  "homepage": "https://steadyprint.eu",
+  "repository": { "type": "git", "url": "git+https://github.com/steadyprint/steadyprint-js.git" },
+  "bugs": "https://github.com/steadyprint/steadyprint-js/issues",
+  "license": "MIT",
+  "author": "Bredholt Steadyprint <support@steadyprint.eu>",
+  "type": "module",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" } },
+  "types": "./src/index.d.ts",
+  "files": ["src"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}
