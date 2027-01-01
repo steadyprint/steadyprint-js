@@ -1,6 +1,6 @@
 {
   "name": "steadyprint",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Client for Steadyprint, the HTML to PDF API: PDF/A, PDF/UA, Factur-X, ZUGFeRD and XRechnung",
   "keywords": [
     "html-to-pdf",
