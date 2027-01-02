@@ -1,6 +1,7 @@
 # Sends a version to npm when its tag is pushed: `npm version patch && git push --follow-tags`.
 # It is staged there, and goes public when a maintainer approves it on npmjs.com. npm knows this
 # workflow as the trusted publisher of the package, by the name of this file, so no token is stored.
+# The actions are pinned to a commit, so that nobody can change what runs here. Raise them by hand.
 name: release
 on:
   push:
@@ -12,8 +13,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
